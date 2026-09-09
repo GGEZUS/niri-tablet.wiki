@@ -5,7 +5,7 @@
 - [[Updating]]
 - [[Gestures]]
 - [[Configuration]]
-- [[On-Screen-Keyboard-and-Auto-Rotation|OSK and auto-rotation]]
+- [OSK and auto-rotation](./On-Screen-Keyboard-and-Auto-Rotation)
 - [[Troubleshooting]]
 - [[Development]]
 

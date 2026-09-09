@@ -22,7 +22,7 @@ cd niri-tablet
 That builds and installs the patched niri on Arch. Other distros: see
 [[Installation]]. After installing, copy the shipped gesture config
 ([[Configuration]]) and, if you want the on-screen keyboard and auto-rotation,
-the helpers under [[On-Screen-Keyboard-and-Auto-Rotation|OSK and auto-rotation]].
+the helpers under [OSK and auto-rotation](./On-Screen-Keyboard-and-Auto-Rotation).
 
 ## The shipped gesture scheme
 
@@ -60,7 +60,7 @@ config syntax on [[Configuration]].
 - [[Updating]] - the bundled updater and what it does
 - [[Gestures]] - reference for every gesture, how recognition works, what falls back to what
 - [[Configuration]] - the full `gestures {}` node reference
-- [[On-Screen-Keyboard-and-Auto-Rotation|OSK and auto-rotation]] - the optional helpers (work on stock niri too)
+- [OSK and auto-rotation](./On-Screen-Keyboard-and-Auto-Rotation) - the optional helpers (work on stock niri too)
 - [[Troubleshooting]] - common problems, debug logging, and how to file useful bug reports
 - [[Development]] - patch series, rebase workflow, design notes for anyone hacking on the gesture code
 
