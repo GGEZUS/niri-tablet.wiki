@@ -83,6 +83,95 @@ need it.
 `update-niri-tablet.sh` at the repo root is the user-facing updater
 ([[Updating]]); it never touches the dev clone or the patch series.
 
+`git am` re-commits with new hashes on each machine, so exactly one machine
+should ever regen the series (here: the T480; the Surface only pulls and
+makepkgs). Recreating a dev clone elsewhere, if ever needed:
+
+```bash
+git clone https://github.com/niri-wm/niri
+cd niri
+git checkout -b gestures v26.04
+git am ../pkg/*.patch
+```
+
+Small print that has bitten before:
+
+- Patches must sit flat in `pkg/`: makepkg looks up local sources by basename
+  only, stripping any directory component.
+- `git -C <dir> format-patch -o <dir>` resolves the output path relative to
+  the `-C` target, not the caller's cwd; pass an absolute path.
+- Fresh git clones get fresh mtimes, so cargo rebuilds everything: the
+  scripts avoid `makepkg -f` and share a cargo target dir
+  (`~/.cache/niri-tablet-target`) for incremental rebuilds.
+- `pkg/niri` is a bare clone of upstream niri doubling as makepkg's source
+  cache (`src/` clones borrow objects from it, and its origin is validated
+  against the source URL). Don't repoint it at the dev clone, and re-point
+  both if the project dir ever moves.
+
+## Hacking on the compositor
+
+Hand-building outside makepkg, from the dev clone:
+
+```bash
+cargo build --release
+cargo test touch_
+```
+
+One-time dependency: `clang` (bindgen/libclang). Do not export makepkg's
+CFLAGS/LDFLAGS into that shell: combined with rustc's default lld linker they
+fail the libspa static shim link (the PKGBUILD unsets them for cargo).
+
+To test compositor changes safely, run the new binary nested, as a window
+inside the running session; the host forwards real touch events into it. Use
+the minimal config so the nested instance doesn't spawn the whole autostart
+stack:
+
+```bash
+niri/target/release/niri -c test.kdl
+```
+
+Two caveats: the nested window can stop repainting while the host holds a
+touch grab on it (a frame-callback stall; check
+`NIRI_SOCKET=<nested socket> niri msg -j windows` before blaming the
+gesture), and the nested output's edges are the window's edges, not the
+screen's.
+
+For delivery bugs (touches leaking into apps, phantom fingers after
+gestures), the harness that cracked the phantom-touch bug:
+
+```bash
+WAYLAND_DEBUG=1 firefox | grep --line-buffered wl_touch
+sudo libinput debug-events --device /dev/input/eventX
+```
+
+Run both side by side, timestamped, then do a per-id open/close pass over the
+wl_touch stream: unmatched downs and double-downs fall out immediately.
+`gestures { debug-log }` ([[Troubleshooting]]) covers the recognition side.
+
+## smithay touch delivery: facts the patches build on
+
+Learned the hard way while debugging gesture ownership and the phantom-touch
+bug; anyone touching the touch code needs these:
+
+- smithay installs an implicit `TouchDownGrab` on every delivered
+  touch-down. It routes the rest of the sequence to the first finger's
+  surface and releases when all points lift. Consequence: `is_grabbed()` is
+  true whenever any app-visible touch is down, so a `!is_grabbed()` gate on
+  gesture logic never holds over app windows. The patches treat the implicit
+  grab as "no grab" and drop it when taking ownership (patch 0011).
+- `TouchInternal::motion` ignores its focus argument: delivery always goes to
+  the surface recorded at the slot's down time. Forwarding grab events with
+  `focus: None` therefore swallows nothing; a real swallow means not calling
+  the pass-through at all.
+- `TouchHandle::cancel()` is a silent no-op for frame-flushed slots at the
+  smithay rev niri currently pins (every event gets frame-flushed, and
+  `cancel` skips slots whose last event was flushed). Upstream's touch rework
+  (smithay PR
+  [#2067](https://github.com/Smithay/smithay/pull/2067)) fixed it, but niri's
+  pin predates the fix, so the patches end client-visible touches with
+  synthetic up events plus a frame instead. Clients also read a clean lift
+  better than a cancel.
+
 ## Design notes for gesture-code changes
 
 - **Never run a niri action from inside a smithay touch-grab callback**: the

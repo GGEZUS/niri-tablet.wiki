@@ -150,6 +150,10 @@ gestures {
 }
 ```
 
+The values are quoted strings. A bare unquoted `show-touch-points gestures`
+passes the unit-test parser but niri's strict file loader rejects it, so
+`niri validate` is the only check that catches it before a re-login.
+
 ## `debug-log`
 
 Per-event logging of the touchscreen gesture stack, for bug reports. Every

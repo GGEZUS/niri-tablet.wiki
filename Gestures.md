@@ -44,8 +44,9 @@ drags and the 3-finger tap do anything.
 
 The discrete gestures fire once, on finger lift:
 
-- **`tap`** - `fingers` fingers down and up within a short window, without
-  enough movement to become a swipe. Compiled default: `maximize-column`.
+- **`tap`** - `fingers` fingers down and up within ~250 ms, without the
+  gesture's centroid crossing the 16 px swipe-recognition threshold (the same
+  figure GNOME Shell uses). Compiled default: `maximize-column`.
 - **`tap-4`** - taps with four or more fingers; overrides `tap` for those.
 - **`swipe-4-down` / `swipe-4-up`** - a quick vertical flick with four or more
   fingers, direction as the name says.
@@ -107,6 +108,10 @@ Behavior details that matter in practice:
   edges stay in the visual orientation on rotated tablets and per-output on
   multi-monitor setups.
 - Zones left unbound are inert.
+- The trigger path doesn't check whether the overview is open (only the
+  screenshot and window-MRU UIs are gated), so an edge swipe can fire with
+  the overview up: a bound bottom edge toggles the overview closed mid-drag.
+  Kept deliberately.
 - Don't bind an edge covered by a swipe-driven shell surface (for example a
   pull-down notification panel along the top): the bound gesture would fire
   mid-drag.
