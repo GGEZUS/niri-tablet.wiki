@@ -117,11 +117,11 @@ mesa pango pixman seatd systemd-libs xdg-desktop-portal-impl
 The helpers in `scripts/` and the config fragment in `config/` are
 distro-agnostic (POSIX sh + python3). For the on-screen keyboard, build
 [wvkbd](https://git.sr.ht/~proycon/wvkbd) from source instead of using the AUR
-package; see [OSK and auto-rotation](./On-Screen-Keyboard-and-Auto-Rotation).
+package; see [OSK and auto-rotation](./On-Screen-Keyboard-and-Auto-Rotation.md).
 
 ## After installing
 
 1. Copy the gesture config: [[Configuration]].
 2. Optional: the OSK and auto-rotate helpers, which also work on stock niri:
-   [OSK and auto-rotation](./On-Screen-Keyboard-and-Auto-Rotation).
+   [OSK and auto-rotation](./On-Screen-Keyboard-and-Auto-Rotation.md).
 3. Re-login, then run the verify steps above.

@@ -167,4 +167,4 @@ gestures {
 If you use the on-screen keyboard with a non-US system layout, the
 two-group xkb setup that keeps the OSK typing US while the physical keyboard
 stays native belongs in your input config, not in the `gestures` block:
-[OSK and auto-rotation](./On-Screen-Keyboard-and-Auto-Rotation).
+[OSK and auto-rotation](./On-Screen-Keyboard-and-Auto-Rotation.md).

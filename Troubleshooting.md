@@ -77,7 +77,7 @@ simply deleting the binding is enough.
 You have a non-US system layout and a single-group xkb config. Give the
 layout two groups (`"pt,us"`, your layout first) and `niri-osk.sh` flips the
 active group on toggle:
-[OSK and auto-rotation](./On-Screen-Keyboard-and-Auto-Rotation).
+[OSK and auto-rotation](./On-Screen-Keyboard-and-Auto-Rotation.md).
 
 ## Auto-rotate does nothing
 
