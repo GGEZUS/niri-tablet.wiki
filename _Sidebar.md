@@ -5,6 +5,7 @@
 - [[Updating]]
 - [[Gestures]]
 - [[Configuration]]
+- [[EasySetup]]
 - [[OSK and auto-rotation|On-Screen-Keyboard-and-Auto-Rotation]]
 - [[Troubleshooting]]
 - [[Development]]

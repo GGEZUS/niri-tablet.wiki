@@ -60,6 +60,7 @@ config syntax on [[Configuration]].
 - [[Updating]] - the bundled updater and what it does
 - [[Gestures]] - reference for every gesture, how recognition works, what falls back to what
 - [[Configuration]] - the full `gestures {}` node reference
+- [[EasySetup]] - the GUI configurator: pick actions, test them live, export and import schemes
 - [[OSK and auto-rotation|On-Screen-Keyboard-and-Auto-Rotation]] - the optional helpers (work on stock niri too)
 - [[Troubleshooting]] - common problems, debug logging, and how to file useful bug reports
 - [[Development]] - patch series, rebase workflow, design notes for anyone hacking on the gesture code

@@ -24,6 +24,9 @@ mkdir -p ~/.config/niri/cfg
 cp niri-tablet/config/gestures.kdl ~/.config/niri/cfg/
 ```
 
+Prefer not to hand-edit KDL at all? [[EasySetup]] is a GUI that does the
+above for you and then some.
+
 What follows is the full node reference.
 
 ## `touchscreen-swipe`
