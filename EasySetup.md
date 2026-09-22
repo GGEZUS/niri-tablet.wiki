@@ -47,6 +47,11 @@ Keywords=gestures;touch;tablet;niri;
 - Export and import schemes as JSON, or import a plain gestures `.kdl`
   file (including the repo's `config/gestures.kdl`).
 
+Configs from v26.04.18 or earlier load fine: the old `tap-4`/`swipe-4-*`
+names are recognized, a banner explains they were renamed
+`tap-more`/`swipe-more-*`, and the next save writes the new names. A
+`fingers` value outside 3-4 resets to the default 3 with a warning.
+
 ## How it saves
 
 The app manages one file, by default `~/.config/niri/cfg/gestures.kdl`,
@@ -75,5 +80,5 @@ A banner warns when the running niri does not support the gestures config
 
 - `niri-tablet-easysetup` - the GUI.
 - `niri-tablet-easysetup --check` - print what would be loaded: niri
-  support, the managed file, and the current scheme as JSON. Useful in bug
-  reports.
+  support, the managed file, any warnings, and the current scheme as JSON.
+  Useful in bug reports.

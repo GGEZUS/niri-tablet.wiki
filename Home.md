@@ -6,7 +6,7 @@ the keyboard detached.
 ![demo](https://raw.githubusercontent.com/GGEZUS/niri-tablet/main/demo/demo.webp)
 
 It works as a small patch series on top of a current niri release (currently
-`v26.04 + 18 patches`), maintained here and rebuilt each time a new niri
+`v26.04 + 19 patches`), maintained here and rebuilt each time a new niri
 release comes out. Upstream is also working on
 [configurable gesture binds](https://github.com/niri-wm/niri/pull/3771); when
 that lands, this patchset can be retired.
