@@ -35,11 +35,16 @@ Multi-finger gestures: the two animated drags, taps, flicks, and hold-swipes.
 On top of the animated swipes, discrete actions can be bound to taps and
 specific swipe shapes, and the horizontal swipe can be switched to resize the
 focused window. Anything left unbound falls back to the animated gesture (or,
-for taps with four or more fingers, to the regular `tap` action).
+for taps with more fingers than `fingers`, to the regular `tap` action).
+
+Renamed after v26.04.18: `tap-4`/`swipe-4-up`/`swipe-4-down` became
+`tap-more`/`swipe-more-up`/`swipe-more-down` and apply at one finger more than
+`fingers` instead of a fixed four.
 
 - `fingers` - number of fingers required for everything in this block that has
-  no number in its name (the drags and `tap`). Default: 3. The `*-4` nodes
-  below override their gesture for 4+ fingers.
+  no "more" in its name (the drags and `tap`). Must be 3 or 4; default 3. The
+  `*-more` nodes below override their gesture at one finger more than this
+  (4 by default).
 - `off` - disable touchscreen swipe gestures entirely.
 - `horizontal-swipe` - what a quick horizontal swipe does. Default:
   `"move-view"` (scroll the view across columns). `"resize-column"` makes the
@@ -50,10 +55,11 @@ for taps with four or more fingers, to the regular `tap` action).
 - `tap` - action for a quick tap with `fingers` fingers. Default:
   `maximize-column`. All fingers down and up within a short window, without
   enough movement to become a swipe.
-- `tap-4` - action for taps involving four or more fingers; overrides `tap`
-  for those.
-- `swipe-4-down` / `swipe-4-up` - discrete action for a quick vertical swipe
-  with four or more fingers. Unset, such swipes drive the workspace carousel.
+- `tap-more` - action for taps with one finger more than `fingers` (4 by
+  default); overrides `tap` for those.
+- `swipe-more-down` / `swipe-more-up` - discrete action for a quick vertical
+  swipe with one finger more than `fingers` (4 by default). Unset, such swipes
+  drive the workspace carousel.
 - `hold { left/right/up/down { ... } }` - discrete actions for held swipes:
   fingers resting still for ~400ms before swiping. A direction left unset
   falls back to the animated swipe.
@@ -64,10 +70,10 @@ gestures {
         fingers 3
         // off
         horizontal-swipe "resize-column"
-        tap          { maximize-column; }
-        tap-4        { toggle-overview; }
-        swipe-4-down { close-window; }
-        swipe-4-up   { fullscreen-window; }
+        tap             { maximize-column; }
+        tap-more        { toggle-overview; }
+        swipe-more-down { close-window; }
+        swipe-more-up   { fullscreen-window; }
 
         hold {
             left  { move-column-left; }

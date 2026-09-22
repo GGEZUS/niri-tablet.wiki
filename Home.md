@@ -38,7 +38,7 @@ daily-driven on. Copying it in gives you exactly this:
 | **3-finger hold + swipe** | |
 | rest ~400ms, then swipe left/right | move the focused window one column left/right |
 | rest ~400ms, then swipe up/down | move the focused window one workspace up/down |
-| **4-finger swipes** | |
+| **4-finger swipes** (one finger more than `fingers`; 4 by default) | |
 | tap | window overview |
 | flick down | close the focused window |
 | flick up | toggle the focused window fullscreen |

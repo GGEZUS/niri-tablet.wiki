@@ -5,21 +5,26 @@ that make a fix possible.
 ## 4-finger gestures act like 3-finger ones
 
 By design: anything left unbound falls back to the 3-finger behavior. An
-unbound `tap-4` runs the regular `tap` action, an unbound `swipe-4-up`/`down`
-drives the animated workspace carousel. The actions are not compiled in; they
-come from the config file, which is the point of shipping one.
+unbound `tap-more` runs the regular `tap` action, an unbound
+`swipe-more-up`/`down` drives the animated workspace carousel. The actions are
+not compiled in; they come from the config file, which is the point of
+shipping one.
 
 Add the binds inside your `touchscreen-swipe` block (they apply live on save,
 no re-login needed):
 
 ```kdl
-tap-4        { toggle-overview; }
-swipe-4-down { close-window; }
-swipe-4-up   { fullscreen-window; }
+tap-more        { toggle-overview; }
+swipe-more-down { close-window; }
+swipe-more-up   { fullscreen-window; }
 ```
 
 `config/gestures.kdl` ships all of them. Background:
 [issue #2](https://github.com/GGEZUS/niri-tablet/issues/2).
+
+Upgrading from v26.04.18 or earlier? The old `tap-4`/`swipe-4-*` names now
+fail validation with "unexpected node": rename them as above (EasySetup does
+it for you on its next save), and check that `fingers` is 3 or 4.
 
 ## pacman offers to replace niri on -Syu
 

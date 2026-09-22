@@ -6,9 +6,10 @@ all.
 
 niri has no native touchscreen gestures (see the upstream
 [discussion](https://github.com/niri-wm/niri/discussions/463)). This repo
-maintains a small series on top of a current niri release: animated 3-finger
-swipes reusing niri's touchpad gesture pipeline, 3/4-finger taps, discrete
-4-finger flicks, hold-swipes, gesture ownership (multi-finger touches are
+maintains a small series on top of a current niri release: animated
+multi-finger swipes reusing niri's touchpad gesture pipeline, taps and
+discrete vertical flicks at one finger more than the base count (3 or 4),
+hold-swipes, gesture ownership (multi-finger touches are
 cancelled client-side so apps don't react to them), single-finger edge and
 corner swipes (8 zones, any action), a horizontal-swipe mode that resizes the
 focused window's width live, touch point visualization, clean recovery when a
@@ -46,10 +47,16 @@ that lands, this patchset can be retired.
 16. `fix(test): edge-swipe test helper rectangle construction`
 17. `feat(input): horizontal swipe column-resize mode`
 18. `docs: document the touchscreen-swipe action options`
+19. `feat(gestures): derive the tap/flick tier from fingers`
 
-Patches 3, 15 and 18 extend niri's own wiki docs inside the niri source tree;
-that documentation is mirrored (and expanded for this fork's specifics) on
-[[Gestures]] and [[Configuration]].
+Patch 19 renames `tap-4`/`swipe-4-up`/`swipe-4-down` to
+`tap-more`/`swipe-more-up`/`swipe-more-down`, makes them apply at one finger
+more than `fingers` instead of a hardcoded four, and restricts `fingers` to
+3 or 4 (hard config error outside that).
+
+Patches 3, 15, 18 and 19 extend niri's own wiki docs inside the niri source
+tree; that documentation is mirrored (and expanded for this fork's specifics)
+on [[Gestures]] and [[Configuration]].
 
 ## Repo layout
 

@@ -6,9 +6,9 @@ The multi-finger swipes run through the same spring-physics pipeline as niri's
 touchpad gestures: rotation-proof logical coordinates, live follow, inertia.
 Touchpad behavior is untouched; everything on this page is touchscreen-only.
 
-## The two animated drags (3+ fingers)
+## The two animated drags (multi-finger)
 
-With `fingers` fingers (default 3) down and dragging:
+With `fingers` fingers (3 or 4; default 3) down and dragging:
 
 - **Vertical drag** runs the workspace carousel, the same continuous animated
   switch as the touchpad swipe.
@@ -42,14 +42,21 @@ drags and the 3-finger tap do anything.
 
 ## Taps and flicks
 
-The discrete gestures fire once, on finger lift:
+The discrete gestures fire once, on finger lift. `fingers` sets the base count
+(3 or 4; default 3) and the `*-more` nodes sit at one finger more than that:
 
 - **`tap`** - `fingers` fingers down and up within ~250 ms, without the
   gesture's centroid crossing the 16 px swipe-recognition threshold (the same
   figure GNOME Shell uses). Compiled default: `maximize-column`.
-- **`tap-4`** - taps with four or more fingers; overrides `tap` for those.
-- **`swipe-4-down` / `swipe-4-up`** - a quick vertical flick with four or more
-  fingers, direction as the name says.
+- **`tap-more`** - taps with one finger more than `fingers` (4 by default);
+  overrides `tap` for those.
+- **`swipe-more-down` / `swipe-more-up`** - a quick vertical flick with one
+  finger more than `fingers` (4 by default), direction as the name says.
+
+Renamed after v26.04.18: `tap-4`/`swipe-4-up`/`swipe-4-down` became
+`tap-more`/`swipe-more-up`/`swipe-more-down` and now track `fingers` instead
+of a fixed four. EasySetup reads the old names and writes the new ones on its
+next save.
 
 A "quick" flick is decided by how long your fingers lingered below the
 movement threshold before moving; see hold-swipes below for the other side of
@@ -58,11 +65,11 @@ that decision.
 ### Fallbacks
 
 Anything left unbound falls back to the animated gesture (or, for taps with
-four or more fingers, to the regular `tap` action). Concretely: with `tap-4`
-unset, a 4-finger tap runs `tap`'s action; with `swipe-4-up` unset, a 4-finger
-flick drives the workspace carousel. So "my 4-finger gestures act like 3-finger
-ones" means "the 4-finger binds are missing from the config", not a bug: see
-[[Troubleshooting]].
+more fingers than `fingers`, to the regular `tap` action). Concretely: with
+`tap-more` unset, a 4-finger tap runs `tap`'s action; with `swipe-more-up`
+unset, a 4-finger flick drives the workspace carousel. So "my 4-finger
+gestures act like 3-finger ones" means "the 4-finger binds are missing from
+the config", not a bug: see [[Troubleshooting]].
 
 ## Hold-swipes (move windows)
 
@@ -85,7 +92,7 @@ terminal text mid-gesture.
 
 Single- and two-finger input, including app pinch-zoom, is untouched. If an
 app genuinely needs 3-finger touches (some design tools use them), raise
-`fingers`.
+`fingers` to 4.
 
 ## Edge swipes (one finger)
 
@@ -136,7 +143,7 @@ gestures.
 
 ```kdl
 gestures {
-    show-touch-points "gestures"   // dots only for 3+/4-finger gesture touches
+    show-touch-points "gestures"   // dots only while a multi-finger gesture is down
     // show-touch-points "all"     // every finger (debugging)
 }
 ```
