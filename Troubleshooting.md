@@ -24,7 +24,8 @@ swipe-more-up   { fullscreen-window; }
 
 Upgrading from v26.04.18 or earlier? The old `tap-4`/`swipe-4-*` names now
 fail validation with "unexpected node": rename them as above (EasySetup does
-it for you on its next save), and check that `fingers` is 3 or 4.
+it for you on its next save, and `update-niri-tablet.sh` offers to do it
+right after installing), and check that `fingers` is 3 or 4.
 
 ## pacman offers to replace niri on -Syu
 

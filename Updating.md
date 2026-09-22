@@ -16,6 +16,15 @@ It fetches the latest release tag, shows the changelog since your installed
 version, builds and installs the package, and re-checks the
 `IgnorePkg = niri` pin in `/etc/pacman.conf`.
 
+It also checks your config for nodes the new build rejects. After v26.04.19
+it looks for the old `tap-4`/`swipe-4-*` gesture names in `~/.config/niri`
+(`config.kdl` and its `cfg/` fragments) and offers to rename them for you:
+one dated `.bak` backup per touched file, and the change is undone unless
+`niri validate` passes on the result. Declining is fine, but rename before
+your next login (by hand, or save once from [[EasySetup]]), or the session
+starts on niri's default config with an error notification. With `--yes`
+the updater only reports and never edits config files.
+
 Useful flags:
 
 - `--check` - report what would happen, without touching anything
