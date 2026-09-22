@@ -16,7 +16,24 @@ cargo build --release
 Optional, to launch it by name:
 
 ```bash
-ln -s ~/src/niri-tablet/niri-tablet-easysetup/target/release/niri-tablet-easysetup ~/.local/bin/
+ln -s /path/to/niri-tablet/niri-tablet-easysetup/target/release/niri-tablet-easysetup ~/.local/bin/
+```
+
+And to get it into your app launcher, save this as
+`~/.local/share/applications/com.github.ggezus.NiriTabletEasySetup.desktop`
+(`Icon` picks any name your icon theme has):
+
+```ini
+[Desktop Entry]
+Type=Application
+Name=niri-tablet EasySetup
+Comment=Configure touchscreen gestures for niri-tablet
+Exec=niri-tablet-easysetup
+TryExec=niri-tablet-easysetup
+Icon=input-tablet
+Terminal=false
+Categories=Settings;DesktopSettings;GTK;
+Keywords=gestures;touch;tablet;niri;
 ```
 
 ## What it does
