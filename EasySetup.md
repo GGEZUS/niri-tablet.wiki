@@ -15,6 +15,9 @@ cargo build --release
 ./target/release/niri-tablet-easysetup
 ```
 
+No need to repeat the build on updates: `update-niri-tablet.sh` rebuilds
+the app whenever its sources changed.
+
 Optional, to launch it by name:
 
 ```bash
