@@ -6,9 +6,10 @@ that make a fix possible.
 
 By design: anything left unbound falls back to the 3-finger behavior. An
 unbound `tap-more` runs the regular `tap` action, an unbound
-`swipe-more-up`/`down` drives the animated workspace carousel. The actions are
-not compiled in; they come from the config file, which is the point of
-shipping one.
+`swipe-more-up`/`down` drives the animated workspace carousel, and an unbound
+`swipe-more-left`/`right` keeps the horizontal drag (resize or move-view). The
+actions are not compiled in; they come from the config file, which is the
+point of shipping one.
 
 Add the binds inside your `touchscreen-swipe` block (they apply live on save,
 no re-login needed):

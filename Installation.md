@@ -1,6 +1,6 @@
 The patchset applies on top of a stock niri release, so installing means
 building niri with the patches. The release tags are named
-`v<niri-version>.<patch-count>` (current: `v26.04.18`, niri `v26.04` plus 18
+`v<niri-version>.<patch-count>` (current: `v26.04.20`, niri `v26.04` plus 20
 patches).
 
 ## Arch Linux
@@ -69,7 +69,7 @@ let
   niri-tablet-repo = pkgs.fetchFromGitHub {
     owner = "GGEZUS";
     repo = "niri-tablet";
-    rev = "v26.04.18";
+    rev = "v26.04.20";
     hash = ""; # Leave empty on first run; Nix will fail and provide the correct hash
   };
 
