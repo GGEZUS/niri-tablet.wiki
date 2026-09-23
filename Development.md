@@ -70,7 +70,10 @@ pkg/       Arch PKGBUILD + the patch series against upstream niri
 update-niri-tablet.sh   user-facing updater (install/update/pin)
 scripts/   OSK toggle + auto-rotate helpers
 config/    example niri config fragments
+demo/      demo videos embedded in the README
 extras/    optional extras (wvkbd build with mobile layouts)
+niri-tablet-easysetup/   GUI gesture configurator (GTK4)
+bugreports/ evidence captures for fixed bugs
 test.kdl   minimal config for nested (in-window) testing
 niri/      maintainer's dev clone for rebasing (not part of the repo)
 ```

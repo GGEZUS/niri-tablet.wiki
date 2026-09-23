@@ -33,6 +33,7 @@ Useful flags:
 - `--force` - rebuild even an up-to-date install
 - `--tag vX.Y.Z` - pick a specific release
 - `--main` - track the development branch instead of releases
+- `--yes` / `-y` - skip prompts for non-interactive runs
 
 The manual equivalent:
 
