@@ -47,7 +47,7 @@ so rebuilds are incremental.
 
 After a re-login, `niri --version` prints `26.04 (v26.04-modified)`: the
 patchset applies uncommitted on top of the release tag, so git-describe
-reports that rather than the pkgver's `26.04.18…`.
+reports that rather than the pkgver's `26.04.20…`.
 
 The positive check that the patched binary is running:
 
@@ -121,7 +121,8 @@ package; see [[OSK and auto-rotation|On-Screen-Keyboard-and-Auto-Rotation]].
 
 ## After installing
 
-1. Copy the gesture config: [[Configuration]].
+1. Copy the gesture config: [[Configuration]]. Or skip the KDL entirely and
+   pick actions in the GUI: [[EasySetup]].
 2. Optional: the OSK and auto-rotate helpers, which also work on stock niri:
    [[OSK and auto-rotation|On-Screen-Keyboard-and-Auto-Rotation]].
 3. Re-login, then run the verify steps above.

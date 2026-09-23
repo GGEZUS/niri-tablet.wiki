@@ -45,8 +45,8 @@ Keywords=gestures;touch;tablet;niri;
 
 - Shows your current scheme on launch, wherever it lives.
 - Every gesture gets a row: taps and flicks, holds, edge and corner swipes.
-- The picker offers installed apps, around 65 curated niri actions, running
-  a command, running a shell command, or raw KDL for anything else.
+- The picker offers installed apps, a curated catalog of niri actions,
+  running a command, running a shell command, or raw KDL for anything else.
 - A Test button fires an action immediately through `niri msg action`, so
   you can feel a candidate before committing to it.
 - Export and import schemes as JSON, or import a plain gestures `.kdl`

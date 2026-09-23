@@ -200,8 +200,8 @@ bug; anyone touching the touch code needs these:
 ## Tests and CI
 
 `cargo test touch_` runs the patchset's unit tests. The full niri test suite
-passes with the patches applied (236 tests plus the config and wiki-doc
-suites) and runs in CI on every push:
+passes with the patches applied (235 tests across the crates, including the
+config and wiki-doc suites) and runs in CI on every push:
 [workflow](https://github.com/GGEZUS/niri-tablet/actions/workflows/ci.yml).
 
 `test.kdl` at the repo root is a minimal config for running the compositor

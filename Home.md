@@ -42,6 +42,7 @@ daily-driven on. Copying it in gives you exactly this:
 | tap | window overview |
 | flick down | close the focused window |
 | flick up | toggle the focused window fullscreen |
+| flick left / flick right | unbound by default: they fall back to the horizontal drag (resize/move-view); examples commented in the config |
 | **Edge swipes** | |
 | one finger, swiping up from the bottom edge | toggle the on-screen keyboard |
 | one finger, swiping down from the top edge | toggle the overview |
