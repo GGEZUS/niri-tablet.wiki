@@ -60,3 +60,35 @@ monitor-sensor    # after starting iio-sensor-proxy.service
 
 Many touch laptops have none, in which case skip this helper: nothing else
 depends on it.
+
+### 2-in-1s: rotation only in tablet mode
+
+On convertibles the helper follows the tablet-mode switch and stays idle
+while the device is used as a laptop: no rotation happens, and folding the
+screen back returns the output to the normal orientation. Flipping into
+tablet mode catches up to the angle the accelerometer already reports.
+Machines without a switch (plain laptops, pure tablets) are untouched: the
+gate only engages when a switch is found.
+
+The switch is a sysfs file printing 0 in laptop mode and 1 in tablet mode.
+ThinkPad Yogas (`thinkpad_acpi`) and HP convertibles (`hp-wmi`) are detected
+automatically; for anything else, find your device's file and export the
+path (a systemd unit drop-in, `environment.d`, or editing the script):
+
+```bash
+NIRI_ROTATE_TABLET_MODE_SYSFS=/sys/devices/platform/your-driver/tablet_mode
+```
+
+Related knobs:
+
+- `NIRI_ROTATE_TABLET_MODE_ONLY=auto` (default): gate only when a switch is
+  found. `yes` insists on the gate and warns if no switch can be read;
+  `no` disables the gate entirely.
+- `NIRI_ROTATE_OUTPUT` overrides the output name, same as `OUTPUT` in the
+  script.
+
+Why a sysfs file and not the input layer or iio-sensor-proxy: reading
+`SW_TABLET_MODE` straight from `/dev/input` needs root or the `input`
+group, which a systemd user service does not have, and iio-sensor-proxy
+has no tablet-mode API at all. Vendor sysfs files are world-readable, so
+the helper needs no extra privileges.

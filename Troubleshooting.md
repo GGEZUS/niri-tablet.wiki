@@ -92,6 +92,10 @@ Check for one with `monitor-sensor` after starting `iio-sensor-proxy.service`.
 Many touch laptops have none; in that case skip the helper, nothing else
 depends on it.
 
+On a 2-in-1, rotation is also off while the device is in laptop mode: that
+is the tablet-mode gate, not a fault
+([[On-Screen-Keyboard-and-Auto-Rotation#2-in-1s-rotation-only-in-tablet-mode]]).
+
 ## Bug reports
 
 `debug-log` turns on per-event logging of the gesture stack: every finger
