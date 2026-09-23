@@ -9,14 +9,16 @@ export or import whole schemes. It lives in the repo as
 
 System deps: `gtk4`, `libadwaita`, and Rust 1.85 or newer.
 
+On Arch you don't build anything by hand: `update-niri-tablet.sh` builds
+the app together with the package (first installs included) and rebuilds
+it on every update whenever its sources changed. Manually, or on other
+distros:
+
 ```bash
 cd niri-tablet/niri-tablet-easysetup
 cargo build --release
 ./target/release/niri-tablet-easysetup
 ```
-
-No need to repeat the build on updates: `update-niri-tablet.sh` rebuilds
-the app whenever its sources changed.
 
 Optional, to launch it by name:
 
