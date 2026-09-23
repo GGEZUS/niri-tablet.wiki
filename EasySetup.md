@@ -10,9 +10,11 @@ export or import whole schemes. It lives in the repo as
 System deps: `gtk4`, `libadwaita`, and Rust 1.85 or newer.
 
 On Arch you don't build anything by hand: `update-niri-tablet.sh` builds
-the app together with the package (first installs included) and rebuilds
-it on every update whenever its sources changed. Manually, or on other
-distros:
+the app together with the package (first installs included), rebuilds
+it on every update whenever its sources changed, and installs the
+launcher entry plus a `~/.local/bin` symlink, so the app shows up in
+app launchers by itself (niri's logo as the icon). Manually, or on
+other distros:
 
 ```bash
 cd niri-tablet/niri-tablet-easysetup
@@ -20,28 +22,19 @@ cargo build --release
 ./target/release/niri-tablet-easysetup
 ```
 
-Optional, to launch it by name:
+To wire up the launcher by hand, install the entry and icon that ship
+in `data/`:
 
 ```bash
-ln -s /path/to/niri-tablet/niri-tablet-easysetup/target/release/niri-tablet-easysetup ~/.local/bin/
+ES=$PWD
+ln -s "$ES/target/release/niri-tablet-easysetup" ~/.local/bin/
+install -Dm644 "$ES/data/com.github.ggezus.NiriTabletEasySetup.desktop" ~/.local/share/applications/
+install -Dm644 "$ES/data/icons/hicolor/scalable/apps/com.github.ggezus.NiriTabletEasySetup.svg" \
+    ~/.local/share/icons/hicolor/scalable/apps/
 ```
 
-And to get it into your app launcher, save this as
-`~/.local/share/applications/com.github.ggezus.NiriTabletEasySetup.desktop`
-(`Icon` picks any name your icon theme has):
-
-```ini
-[Desktop Entry]
-Type=Application
-Name=niri-tablet EasySetup
-Comment=Configure touchscreen gestures for niri-tablet
-Exec=niri-tablet-easysetup
-TryExec=niri-tablet-easysetup
-Icon=input-tablet
-Terminal=false
-Categories=Settings;DesktopSettings;GTK;
-Keywords=gestures;touch;tablet;niri;
-```
+The icon is niri's logo, used under
+[CC BY-SA 4.0](https://github.com/niri-wm/niri/wiki/Name-and-Logo).
 
 ## What it does
 

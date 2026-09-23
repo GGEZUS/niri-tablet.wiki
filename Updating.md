@@ -16,7 +16,8 @@ It fetches the latest release tag, shows the changelog since your installed
 version, builds and installs the package, and re-checks the
 `IgnorePkg = niri` pin in `/etc/pacman.conf`. It also rebuilds
 [[EasySetup]] whenever the app's sources changed, so the GUI stays current
-alongside the package (a plain cargo build, no sudo).
+alongside the package (a plain cargo build, no sudo), and keeps its
+launcher entry and icon installed.
 
 It also checks your config for nodes the new build rejects. After v26.04.20
 it looks for the old `tap-4`/`swipe-4-*` gesture names in `~/.config/niri`

@@ -15,8 +15,8 @@ cd niri-tablet
 
 It fetches the latest release, builds it (the `sudo` prompt for the install
 comes from `makepkg`), pins `IgnorePkg = niri` in `/etc/pacman.conf` if
-that pin is missing, and builds the [[EasySetup]] GUI (no sudo). Manual
-equivalent:
+that pin is missing, and sets up the [[EasySetup]] GUI: build, launcher
+entry and icon (no sudo). Manual equivalent:
 
 ```bash
 cd niri-tablet/pkg
