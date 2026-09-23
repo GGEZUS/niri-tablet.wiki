@@ -23,12 +23,17 @@ cargo build --release
 ```
 
 To wire up the launcher by hand, install the entry and icon that ship
-in `data/`:
+in `data/` (Exec/TryExec get absolute paths, since launchers started by
+the systemd user manager don't see `~/.local/bin` on their PATH):
 
 ```bash
 ES=$PWD
 ln -s "$ES/target/release/niri-tablet-easysetup" ~/.local/bin/
-install -Dm644 "$ES/data/com.github.ggezus.NiriTabletEasySetup.desktop" ~/.local/share/applications/
+mkdir -p ~/.local/share/applications
+sed -e "s|^Exec=niri-tablet-easysetup\$|Exec=$HOME/.local/bin/niri-tablet-easysetup|" \
+    -e "s|^TryExec=niri-tablet-easysetup\$|TryExec=$HOME/.local/bin/niri-tablet-easysetup|" \
+    "$ES/data/com.github.ggezus.NiriTabletEasySetup.desktop" \
+    > ~/.local/share/applications/com.github.ggezus.NiriTabletEasySetup.desktop
 install -Dm644 "$ES/data/icons/hicolor/scalable/apps/com.github.ggezus.NiriTabletEasySetup.svg" \
     ~/.local/share/icons/hicolor/scalable/apps/
 ```
