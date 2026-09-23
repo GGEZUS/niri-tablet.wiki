@@ -16,7 +16,7 @@ It fetches the latest release tag, shows the changelog since your installed
 version, builds and installs the package, and re-checks the
 `IgnorePkg = niri` pin in `/etc/pacman.conf`.
 
-It also checks your config for nodes the new build rejects. After v26.04.19
+It also checks your config for nodes the new build rejects. After v26.04.20
 it looks for the old `tap-4`/`swipe-4-*` gesture names in `~/.config/niri`
 (`config.kdl` and its `cfg/` fragments) and offers to rename them for you:
 one dated `.bak` backup per touched file, and the change is undone unless

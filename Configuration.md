@@ -60,6 +60,10 @@ Renamed after v26.04.18: `tap-4`/`swipe-4-up`/`swipe-4-down` became
 - `swipe-more-down` / `swipe-more-up` - discrete action for a quick vertical
   swipe with one finger more than `fingers` (4 by default). Unset, such swipes
   drive the workspace carousel.
+- `swipe-more-left` / `swipe-more-right` - discrete action for a quick
+  horizontal swipe with one finger more than `fingers` (4 by default), added
+  after v26.04.18. Unset, such swipes keep the `horizontal-swipe` behavior
+  (move the view, or resize the focused column).
 - `hold { left/right/up/down { ... } }` - discrete actions for held swipes:
   fingers resting still for ~400ms before swiping. A direction left unset
   falls back to the animated swipe.
@@ -74,6 +78,8 @@ gestures {
         tap-more        { toggle-overview; }
         swipe-more-down { close-window; }
         swipe-more-up   { fullscreen-window; }
+        // swipe-more-left { focus-column-left; }
+        // swipe-more-right { focus-column-right; }
 
         hold {
             left  { move-column-left; }

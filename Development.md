@@ -48,13 +48,18 @@ that lands, this patchset can be retired.
 17. `feat(input): horizontal swipe column-resize mode`
 18. `docs: document the touchscreen-swipe action options`
 19. `feat(gestures): derive the tap/flick tier from fingers`
+20. `feat(gestures): swipe-more-left/right for extra-finger flicks`
 
 Patch 19 renames `tap-4`/`swipe-4-up`/`swipe-4-down` to
 `tap-more`/`swipe-more-up`/`swipe-more-down`, makes them apply at one finger
 more than `fingers` instead of a hardcoded four, and restricts `fingers` to
 3 or 4 (hard config error outside that).
 
-Patches 3, 15, 18 and 19 extend niri's own wiki docs inside the niri source
+Patch 20 adds the horizontal counterparts `swipe-more-left`/
+`swipe-more-right`; unbound (the shipped default), those flicks keep the
+horizontal drag's behavior.
+
+Patches 3, 15, 18, 19 and 20 extend niri's own wiki docs inside the niri source
 tree; that documentation is mirrored (and expanded for this fork's specifics)
 on [[Gestures]] and [[Configuration]].
 

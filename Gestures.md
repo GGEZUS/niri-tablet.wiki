@@ -52,6 +52,9 @@ The discrete gestures fire once, on finger lift. `fingers` sets the base count
   overrides `tap` for those.
 - **`swipe-more-down` / `swipe-more-up`** - a quick vertical flick with one
   finger more than `fingers` (4 by default), direction as the name says.
+- **`swipe-more-left` / `swipe-more-right`** - the horizontal counterparts,
+  added after v26.04.18. Unbound (the shipped default), such flicks keep the
+  horizontal drag's behavior (move-view or resize-column).
 
 Renamed after v26.04.18: `tap-4`/`swipe-4-up`/`swipe-4-down` became
 `tap-more`/`swipe-more-up`/`swipe-more-down` and now track `fingers` instead
@@ -67,7 +70,9 @@ that decision.
 Anything left unbound falls back to the animated gesture (or, for taps with
 more fingers than `fingers`, to the regular `tap` action). Concretely: with
 `tap-more` unset, a 4-finger tap runs `tap`'s action; with `swipe-more-up`
-unset, a 4-finger flick drives the workspace carousel. So "my 4-finger
+unset, a 4-finger flick drives the workspace carousel; with `swipe-more-left`
+or `swipe-more-right` unset, the flick resizes (or scrolls) like the
+horizontal drag. So "my 4-finger
 gestures act like 3-finger ones" means "the 4-finger binds are missing from
 the config", not a bug: see [[Troubleshooting]].
 
