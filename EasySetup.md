@@ -3,6 +3,8 @@ does (installed apps, niri actions, commands), test actions live, and
 export or import whole schemes. It lives in the repo as
 `niri-tablet-easysetup/`.
 
+![binding a gesture in EasySetup](https://raw.githubusercontent.com/GGEZUS/niri-tablet/main/demo/easysetup.webp)
+
 ## Build and run
 
 System deps: `gtk4`, `libadwaita`, and Rust 1.85 or newer.
